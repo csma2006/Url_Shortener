@@ -1,6 +1,6 @@
 package com.Anirudh.urlshortener.service;
 import com.Anirudh.urlshortener.exception.UrlNotFoundException;
-import com.Anirudh.urlshortener.model.UrlMapping;
+import com.Anirudh.urlshortener.model.ClickEvent;
 import com.Anirudh.urlshortener.repository.UrlMappingRepository;
 import org.springframework.stereotype.Service;
 
@@ -22,14 +22,14 @@ public class UrlService {
               sb.append(CHARACTERS.charAt(index));
           }
           String shortcode = sb.toString();
-          UrlMapping mapping = new UrlMapping();
+          ClickEvent mapping = new ClickEvent();
           mapping.setShortCode(shortcode);
           mapping.setLongUrl(longUrl);
           repository.save(mapping);
           return shortcode;
       }
       public String getLongUrl(String shortCode) {
-        UrlMapping mapping = repository.findByShortCode(shortCode);
+        ClickEvent mapping = repository.findByShortCode(shortCode);
         if(mapping == null){
             UrlNotFoundException ex = new UrlNotFoundException(shortCode);
             throw ex;
