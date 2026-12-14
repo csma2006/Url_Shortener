@@ -15,6 +15,6 @@ public class ClickEvent {
     private long Id;
     private String shortCode;
     private Instant ClickedAt;
-    private String LongUrl;
+    private String UserAgent;
 
 }

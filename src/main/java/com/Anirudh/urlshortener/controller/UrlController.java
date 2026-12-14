@@ -20,12 +20,15 @@ public class UrlController {
         String shortul = urlService.generateShortCode(longURL);
         return shortul;
     }
+
     @GetMapping("/{shortCode}")
-    public ResponseEntity<Void> redirect(@PathVariable String shortCode) {
+    public ResponseEntity<Void> redirect(@PathVariable String shortCode, @RequestHeader(value ="User-Agent",required = false) String UserAgent) {
         String longUrl = urlService.getLongUrl(shortCode);
+        urlService.recordclick(shortCode, UserAgent);
         return ResponseEntity
                 .status(HttpStatus.FOUND)
                 .location(URI.create(longUrl))
                 .build();
     }
+
 }
