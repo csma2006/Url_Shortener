@@ -47,7 +47,14 @@ public class UrlService {
         clickEventRepository.save(Clk);
 
     }
-
+    public long CountClick(String shortCode){
+        UrlMapping mapping = repository.findByShortCode(shortCode);
+        if(mapping == null){
+            return 0;
+        }
+        long Count = clickEventRepository.countByShortCode(shortCode);
+        return Count;
+    }
     public String getLongUrl(String shortCode) {
         UrlMapping mapping = repository.findByShortCode(shortCode);
 

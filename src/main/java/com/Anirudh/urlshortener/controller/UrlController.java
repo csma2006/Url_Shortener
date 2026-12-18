@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/urls")
@@ -30,5 +31,9 @@ public class UrlController {
                 .location(URI.create(longUrl))
                 .build();
     }
-
+    @GetMapping("/{shortCode}/stats")
+    public Map<String, Object> stats( @PathVariable String shortCode){
+        long count = urlService.CountClick(shortCode);
+        return Map.of("Shortcode",shortCode,"clicks",count);
+    }
 }
