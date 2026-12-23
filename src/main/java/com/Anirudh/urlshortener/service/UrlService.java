@@ -59,7 +59,7 @@ public class UrlService {
         UrlMapping mapping = repository.findByShortCode(shortCode);
 
         if (mapping == null) {
-            UrlNotFoundException ex = new UrlNotFoundException(shortCode);
+            UrlNotFoundException ex = new UrlNotFoundException("Short URL not found: " + shortCode);
             throw ex;
         }
         return mapping.getLongUrl();
