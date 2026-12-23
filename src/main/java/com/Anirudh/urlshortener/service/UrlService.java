@@ -5,6 +5,7 @@ import com.Anirudh.urlshortener.model.ClickEvent;
 import com.Anirudh.urlshortener.model.UrlMapping;
 import com.Anirudh.urlshortener.repository.ClickEventRepository;
 import com.Anirudh.urlshortener.repository.UrlMappingRepository;
+import com.Anirudh.urlshortener.utility.Base62;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -25,16 +26,11 @@ public class UrlService {
     private static final String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890abcdefghijklmnopqrstuvwxyz";
 
     public String generateShortCode(String longUrl) {
-        Random random = new Random();
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 5; i++) {
-            int index = random.nextInt(CHARACTERS.length());
-            sb.append(CHARACTERS.charAt(index));
-        }
-        String shortcode = sb.toString();
         UrlMapping mapping = new UrlMapping();
-        mapping.setShortCode(shortcode);
         mapping.setLongUrl(longUrl);
+        mapping = repository.save(mapping);
+        String shortcode = Base62.encode(mapping.getId());
+        mapping.setShortCode(shortcode);
         repository.save(mapping);
         return shortcode;
     }
@@ -66,5 +62,3 @@ public class UrlService {
     }
 
 }
-
-
