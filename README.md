@@ -29,14 +29,15 @@ Response: [the code you got back]
 ```
 
 ## How it works
-- **Short codes:** [Each link is saved in the database first, which gives it a unique number (its id). That number is then converted into a short code using Base62, which uses letters and digits instead of just 0-9. Because every link has a different id, no two links can ever get the same code, so there's no need to check for collisions.]
-- **Click tracking:** [Why is there a separate ClickEvent table instead of a counter?]
+- **Short codes:** Each link is saved in the database first, which gives it a unique number (its id). That number is then converted into a short code using Base62, which uses letters and digits instead of just 0-9. Because every link has a different id, no two links can ever get the same code, so there's no need to check for collisions.
+- **Click tracking:** 
 - **Errors:** [How do unknown codes and bad URLs get turned into responses?]
 
 ## Run it locally
 1. Install JDK 17 and PostgreSQL.
-2. Set these environment variables: `DATABASE_URL`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`
-3. Run `./mvnw spring-boot:run`
+2. clone the repository.
+3. Set these environment variables: `DATABASE_URL`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`
+4. Run `./mvnw spring-boot:run`
 
 ## Limitations / next steps
 - [Codes are sequential, so they can be guessed]
