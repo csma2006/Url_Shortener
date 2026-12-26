@@ -17,9 +17,9 @@ Java 17, Spring Boot, Spring Data JPA, PostgreSQL (Neon), Docker, Render
 
 | Method | Path | What it does |
 |--------|------|--------------|
-| POST | /api/urls | [what you send, what comes back] |
-| GET | /api/urls/{code} | [what happens] |
-| GET | /api/urls/{code}/stats | [what comes back] |
+| POST | /api/urls | Here in this API call you send the longUrl and the API returns the shortcode of the sent longUrl. |
+| GET | /api/urls/{code} | This call it redirects to the main link which is mapped to the shortcode sent. |
+| GET | /api/urls/{code}/stats | This call sends you back the number of times you opened the longUrl and  I am still going to add when i opened last time it will soon be added. |
 
 **Example:**
 ```
@@ -29,7 +29,7 @@ Response: [the code you got back]
 ```
 
 ## How it works
-- **Short codes:** [In your own words: where does the code come from, and why can't two links get the same one?]
+- **Short codes:** [Each link is saved in the database first, which gives it a unique number (its id). That number is then converted into a short code using Base62, which uses letters and digits instead of just 0-9. Because every link has a different id, no two links can ever get the same code, so there's no need to check for collisions.]
 - **Click tracking:** [Why is there a separate ClickEvent table instead of a counter?]
 - **Errors:** [How do unknown codes and bad URLs get turned into responses?]
 
