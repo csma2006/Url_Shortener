@@ -1,45 +1,38 @@
 # URL Shortener
 
-Shortens the long Url.
+A web service that turns long URLs into short links and counts how often each link is opened.
 
-**Live demo:** Not Yet only backend deployed.
+**Live demo:** [paste your Render URL]
 
 ## Features
-- [Shorten a long URL into a short code]
-- [Redirects the short link to the original]
-- [Counts clicks for each link]
-- [What happens on invalid input or an unknown code?]
+- Shorten a long URL into a short code
+- Opening a short link redirects to the original URL
+- Click tracking with a stats endpoint
+- Input validation and clear JSON error responses
 
 ## Tech Stack
 Java 17, Spring Boot, Spring Data JPA, PostgreSQL (Neon), Docker, Render
 
 ## API
 
-| Method | Path | What it does |
-|--------|------|--------------|
-| POST | /api/urls | Here in this API call you send the longUrl and the API returns the shortcode of the sent longUrl. |
-| GET | /api/urls/{code} | This call it redirects to the main link which is mapped to the shortcode sent. |
-| GET | /api/urls/{code}/stats | This call sends you back the number of times you opened the longUrl and  I am still going to add when i opened last time it will soon be added. |
-
-**Example:**
-```
-POST /api/urls
-Body: https://example.com
-Response: [the code you got back]
-```
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | /api/urls | Send a long URL as plain text, get a short code back (400 if the URL is invalid) |
+| GET | /api/urls/{code} | Redirects (302) to the original URL, or 404 if the code doesn't exist |
+| GET | /api/urls/{code}/stats | Returns the click count for a code |
 
 ## How it works
-- **Short codes:** Each link is saved in the database first, which gives it a unique number (its id). That number is then converted into a short code using Base62, which uses letters and digits instead of just 0-9. Because every link has a different id, no two links can ever get the same code, so there's no need to check for collisions.
-- **Click tracking:** 
-- **Errors:** [How do unknown codes and bad URLs get turned into responses?]
+- **Short codes:** Each link is saved first, which gives it a unique id. That id is converted to a short code with Base62 (letters and digits), so two links can never get the same code.
+- **Click tracking:** Every click is saved as its own row in a separate table, so I keep when and from what browser each click came, not just a total.
+- **Errors:** A single global exception handler turns failures (unknown code, invalid URL) into consistent JSON responses.
 
-## Run it locally
+## Run locally
 1. Install JDK 17 and PostgreSQL.
-2. clone the repository.
-3. Set these environment variables: `DATABASE_URL`, `DATABASE_USERNAME`, `DATABASE_PASSWORD`
+2. clone the repository into your computer.
+3. Set the environment variables `DATABASE_URL`, `DATABASE_USERNAME` and `DATABASE_PASSWORD`.
 4. Run `./mvnw spring-boot:run`
 
-## Limitations / next steps
-- [Codes are sequential, so they can be guessed]
-- [Same URL can get several codes]
-- [Things you plan to add: rate limiting, Redis caching, login]
+## Limitations and next steps
+- Codes are sequential, so they can be guessed
+- The same URL can receive several different codes
+- Planned: rate limiting, caching, and user accounts
