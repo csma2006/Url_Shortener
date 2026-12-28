@@ -2,7 +2,7 @@
 
 A web service that turns long URLs into short links and counts how often each link is opened.
 
-**Live demo:** [paste your Render URL]
+**Live demo:** soon
 
 ## Features
 - Shorten a long URL into a short code
