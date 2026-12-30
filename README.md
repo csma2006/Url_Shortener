@@ -9,6 +9,7 @@ A web service that turns long URLs into short links and counts how often each li
 - Opening a short link redirects to the original URL
 - Click tracking with a stats endpoint
 - Input validation and clear JSON error responses
+- Added Rate limiter allow 8 request per minute from an ip.
 
 ## Tech Stack
 Java 17, Spring Boot, Spring Data JPA, PostgreSQL (Neon), Docker, Render
@@ -35,4 +36,4 @@ Java 17, Spring Boot, Spring Data JPA, PostgreSQL (Neon), Docker, Render
 ## Limitations and next steps
 - Codes are sequential, so they can be guessed
 - The same URL can receive several different codes
-- Planned: rate limiting, caching, and user accounts
+- Planned: caching, and user accounts
