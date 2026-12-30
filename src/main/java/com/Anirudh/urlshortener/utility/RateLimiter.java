@@ -3,7 +3,7 @@ import org.springframework.stereotype.Component;
 import java.util.concurrent.ConcurrentHashMap;
 @Component
 public class RateLimiter {
-    private static final int MAX_ACCESS = 5;
+    private static final int MAX_ACCESS = 8;
     private static final long WINDOW_SZ = 60_000;
 
     private static class Window{
