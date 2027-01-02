@@ -6,6 +6,7 @@ import com.Anirudh.urlshortener.model.UrlMapping;
 import com.Anirudh.urlshortener.repository.ClickEventRepository;
 import com.Anirudh.urlshortener.repository.UrlMappingRepository;
 import com.Anirudh.urlshortener.utility.Base62;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -24,7 +25,7 @@ public class UrlService {
     } //constructor
 
     private static final String CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890abcdefghijklmnopqrstuvwxyz";
-
+    @Transactional
     public String generateShortCode(String longUrl) {
         UrlMapping mapping = new UrlMapping();
         mapping.setLongUrl(longUrl);
