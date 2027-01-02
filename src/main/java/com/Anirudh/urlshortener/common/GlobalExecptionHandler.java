@@ -14,10 +14,10 @@ import org.springframework.http.HttpStatus;
 public class GlobalExecptionHandler {
     @ExceptionHandler(UrlNotFoundException.class)
     public ResponseEntity<Map<String, String>> handleNotFound(UrlNotFoundException ex) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", ex.getMessage()));
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("404", ex.getMessage()));
     }
 @ExceptionHandler(RateLimitExceededException.class)
     public ResponseEntity<Map<String,String>> handleRatelimit(RateLimitExceededException rx){
-        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).body(Map.of("error",rx.getMessage()));
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).body(Map.of("429",rx.getMessage()));
 }
 }
